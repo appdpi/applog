@@ -1,0 +1,190 @@
+/**
+ * Doona × Arco Design Token。
+ * 只允许在这里定义色值；页面/组件通过 --rp-* 与桥接后的 --el-* 取色。
+ */
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --rp-base: #ffffff;
+  --rp-surface: #ffffff;
+  --rp-overlay: #f2f3f5;
+  --rp-line: #e5e6eb;
+  --rp-muted: #c9cdd4;
+  --rp-subtle: #86909c;
+  --rp-text: #1d2129;
+  --rp-hl-low: #f2f3f5;
+  --rp-hl-med: #e5e6eb;
+  --rp-hl-high: #c9cdd4;
+  --rp-shadow: 0 2px 5px rgb(0 0 0 / 10%);
+
+  /* Brand + semantics */
+  --rp-pine: #4e8ff7;
+  --rp-foam: #35c48d;
+  --rp-love: #f2696c;
+  --rp-alarm: #c23b3b;
+  --rp-gold: #ffc24b;
+  --rp-gold-soft: #e9dcc0;
+  --rp-rose: #ff9a62;
+  --rp-iris: #722ed1;
+  --rp-on-accent: #ffffff;
+  --rp-on-color: #ffffff;
+
+  /* Chart palette */
+  --rp-c1: #6f9bff;
+  --rp-c2: #4fd18b;
+  --rp-c3: #a78bfa;
+  --rp-c4: #ff9f6e;
+  --rp-c5: #4fc9c4;
+  --rp-c6: #f78fb8;
+  --rp-c7: #ffc85c;
+  --rp-c8: #a5d669;
+
+  /* Shape + type */
+  --rp-radius-card: 8px;
+  --rp-radius-control: 6px;
+  --rp-radius-pill: 9999px;
+  --rp-font-sans: "Noto Sans SC", "Noto Sans TC", "Inter", system-ui, -apple-system, sans-serif;
+  --rp-font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* pure-admin 主题变量同样收敛到 Token，避免暗色侧栏/顶栏残留 */
+  --pure-theme-menu-bg: var(--rp-base);
+  --pure-theme-sub-menu-bg: var(--rp-base);
+  --pure-theme-menu-text: var(--rp-subtle);
+  --pure-theme-menu-title-hover: var(--rp-text);
+  --pure-theme-sub-menu-active-text: var(--rp-text);
+  --pure-theme-menu-active-before: var(--rp-pine);
+  --pure-theme-menu-hover: var(--rp-hl-low);
+
+  /* Element Plus bridge */
+  --el-color-primary: var(--rp-pine);
+  --el-color-primary-light-3: color-mix(in srgb, var(--rp-pine) 70%, var(--rp-surface));
+  --el-color-primary-light-5: color-mix(in srgb, var(--rp-pine) 50%, var(--rp-surface));
+  --el-color-primary-light-7: color-mix(in srgb, var(--rp-pine) 30%, var(--rp-surface));
+  --el-color-primary-light-8: color-mix(in srgb, var(--rp-pine) 20%, var(--rp-surface));
+  --el-color-primary-light-9: color-mix(in srgb, var(--rp-pine) 10%, var(--rp-surface));
+  --el-color-primary-dark-2: color-mix(in srgb, var(--rp-pine) 80%, #000000);
+  --el-color-success: var(--rp-foam);
+  --el-color-success-light-9: color-mix(in srgb, var(--rp-foam) 10%, var(--rp-surface));
+  --el-color-warning: var(--rp-gold);
+  --el-color-warning-light-9: color-mix(in srgb, var(--rp-gold) 10%, var(--rp-surface));
+  --el-color-danger: var(--rp-love);
+  --el-color-danger-light-9: color-mix(in srgb, var(--rp-love) 10%, var(--rp-surface));
+  --el-color-error: var(--rp-love);
+  --el-color-info: var(--rp-subtle);
+  --el-bg-color-page: var(--rp-base);
+  --el-bg-color: var(--rp-surface);
+  --el-bg-color-overlay: var(--rp-surface);
+  --el-fill-color: var(--rp-overlay);
+  --el-fill-color-light: var(--rp-overlay);
+  --el-fill-color-lighter: var(--rp-overlay);
+  --el-fill-color-extra-light: var(--rp-overlay);
+  --el-fill-color-blank: var(--rp-surface);
+  --el-border-color: var(--rp-line);
+  --el-border-color-light: var(--rp-line);
+  --el-border-color-lighter: var(--rp-line);
+  --el-border-color-extra-light: var(--rp-line);
+  --el-border-color-hover: var(--rp-hl-high);
+  --el-text-color-primary: var(--rp-text);
+  --el-text-color-regular: var(--rp-text);
+  --el-text-color-secondary: var(--rp-subtle);
+  --el-text-color-placeholder: var(--rp-muted);
+  --el-text-color-disabled: var(--rp-muted);
+  --el-disabled-bg-color: var(--rp-overlay);
+  --el-disabled-text-color: var(--rp-muted);
+  --el-border-radius-base: var(--rp-radius-control);
+  --el-border-radius-small: 4px;
+  --el-box-shadow-light: var(--rp-shadow);
+  --el-box-shadow: var(--rp-shadow);
+  --el-color-white: var(--rp-surface);
+  --el-color-black: var(--rp-text);
+}
+
+html.dark {
+  color-scheme: dark;
+
+  --rp-base: #17171a;
+  --rp-surface: #232324;
+  --rp-overlay: rgb(255 255 255 / 8%);
+  --rp-line: #333335;
+  --rp-muted: rgb(255 255 255 / 30%);
+  --rp-subtle: rgb(255 255 255 / 50%);
+  --rp-text: rgb(255 255 255 / 90%);
+  --rp-hl-low: rgb(255 255 255 / 8%);
+  --rp-hl-med: #333335;
+  --rp-hl-high: rgb(255 255 255 / 16%);
+  --rp-shadow: 0 4px 12px rgb(0 0 0 / 30%);
+
+  --rp-pine: #6b9df2;
+  --rp-foam: #46c98a;
+  --rp-love: #f07a72;
+  --rp-alarm: #e0685f;
+  --rp-gold: #ecb95f;
+  --rp-gold-soft: #cbbd9e;
+  --rp-rose: #ea9a5c;
+  --rp-iris: #8e51da;
+  --rp-on-accent: #17171a;
+
+  --rp-c1: #6b97e8;
+  --rp-c2: #4aae74;
+  --rp-c3: #9a7fd6;
+  --rp-c4: #e59a63;
+  --rp-c5: #4cb8b3;
+  --rp-c6: #d97fa4;
+  --rp-c7: #e0b35c;
+  --rp-c8: #9ec75f;
+}
+
+html,
+body {
+  color: var(--rp-text);
+  background: var(--rp-base);
+  font-family: var(--rp-font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  color: var(--rp-on-accent);
+  background: var(--rp-pine);
+}
+
+* {
+  scrollbar-color: var(--rp-hl-med) transparent;
+  scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--rp-hl-med);
+  border-radius: var(--rp-radius-pill);
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+code,
+kbd,
+pre,
+.font-mono,
+.num,
+.tabular {
+  font-family: var(--rp-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.num,
+.tabular,
+.kpi-value,
+.vxe-cell {
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,8 @@
+allowBuilds:
+  '@parcel/watcher': true
+  esbuild: true
+  vue-demi: true
+minimumReleaseAgeExclude:
+  - '@vxe-ui/core@4.5.16'
+  - vxe-pc-ui@4.21.21
+  - vxe-table@4.24.11

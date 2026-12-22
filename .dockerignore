@@ -1,0 +1,10 @@
+.dev
+.git
+bin
+web/node_modules
+web/dist
+.env
+.env.*
+deploy/.env
+deploy/.env.*
+private

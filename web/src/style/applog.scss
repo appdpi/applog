@@ -1,0 +1,2014 @@
+/**
+ * applog 视觉基调：参考 doona 面板的暖白底、青绿强调、圆角卡片。
+ * 只覆盖 Element Plus / pure-admin 的少量变量，不重写组件结构。
+ */
+/* 旧变量全部指向 Doona Token，避免页面逐处改名的同时保留单一色源 */
+:root {
+  --app-bg: var(--rp-base);
+  --app-card: var(--rp-surface);
+  --app-card-soft: var(--rp-overlay);
+  --app-border: var(--rp-line);
+  --app-text: var(--rp-text);
+  /* 标题专用：比正文略灰，避免纯黑突兀 */
+  --app-title: #4a525e;
+  --app-muted: var(--rp-subtle);
+  --app-text-secondary: var(--rp-subtle);
+  --app-primary: var(--rp-pine);
+  --app-primary-soft: var(--rp-hl-low);
+  --app-primary-text: var(--rp-pine);
+  --app-accent: var(--rp-gold);
+}
+
+body {
+  color: var(--app-text);
+}
+
+/* 卡片：大圆角、暖色细边、轻阴影 */
+.el-card {
+  --el-card-border-radius: var(--rp-radius-card);
+  --el-card-padding: 16px;
+  background: var(--rp-surface);
+  border: 1px solid var(--rp-line);
+  box-shadow: none;
+}
+
+/* Element Plus 的 .el-card 在 dark 下会把 --el-card-bg-color 指到 overlay，
+   这里用更高特异性锁定统一 surface，避免卡片比页面其他面板更亮。 */
+.el-card.el-card {
+  background-color: var(--rp-surface);
+}
+
+.el-card__header {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--rp-line);
+}
+
+.el-card__body {
+  padding: 16px 18px;
+}
+
+/* 标题与次级文字 */
+.page-title,
+.panel-title {
+  color: var(--app-title);
+  letter-spacing: -0.01em;
+  /* 全站统一：13px / 600，比正文略小略灰 */
+  font-size: 13px !important;
+  font-weight: 600 !important;
+}
+
+/* 卡片标题右侧说明文字：11px 次级灰，与「会话查询·流量分布」一致 */
+.panel-hint,
+.head-hint,
+.card-hint {
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  color: var(--rp-subtle) !important;
+  letter-spacing: 0 !important;
+}
+
+.page-title {
+  font-weight: 650;
+}
+
+.page-subtitle,
+.kpi-label,
+.kpi-hint,
+.pager-info {
+  color: var(--app-muted);
+}
+
+/* 按钮、输入框：柔和圆角，主色青绿 */
+.el-button {
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.el-button--primary {
+  --el-button-bg-color: var(--app-primary);
+  --el-button-border-color: var(--app-primary);
+  --el-button-hover-bg-color: color-mix(in srgb, var(--rp-pine) 86%, var(--rp-surface));
+  --el-button-hover-border-color: color-mix(in srgb, var(--rp-pine) 86%, var(--rp-surface));
+  --el-button-active-bg-color: color-mix(in srgb, var(--rp-pine) 80%, var(--rp-text));
+  --el-button-active-border-color: color-mix(in srgb, var(--rp-pine) 80%, var(--rp-text));
+}
+
+.el-input__wrapper,
+.el-select__wrapper,
+.el-textarea__inner {
+  border-radius: 8px;
+  background: var(--app-card);
+  box-shadow: 0 0 0 1px var(--app-border) inset;
+}
+
+.el-input__wrapper.is-focus,
+.el-select__wrapper.is-focused {
+  box-shadow: 0 0 0 1px var(--app-primary) inset;
+}
+
+.el-tag {
+  border-radius: 6px;
+}
+
+/* Ant Design Segmented：浅灰轨道 + 白色选中块 + 主色文字 */
+.el-segmented {
+  --el-segmented-bg-color: var(--rp-overlay);
+  --el-segmented-item-selected-bg-color: var(--rp-surface);
+  --el-segmented-item-selected-color: var(--rp-text);
+  --el-segmented-item-hover-bg-color: var(--rp-hl-low);
+  --el-segmented-item-active-bg-color: var(--rp-hl-med);
+  --el-segmented-color: var(--rp-subtle);
+  padding: 2px;
+  border-radius: 8px;
+}
+
+.el-segmented__item-selected {
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 8%);
+}
+
+/* 查询表单与筛选条 */
+.query-form {
+  background: var(--app-card) !important;
+  border-color: var(--app-border) !important;
+  border-radius: 8px !important;
+}
+
+/* vxe-table：Ant Design 式横向分割线表格，去掉竖线和重边框 */
+.vxe-table,
+.vxe-table--render-default {
+  --vxe-ui-font-color: var(--rp-text);
+  --vxe-ui-table-row-height-default: 40px;
+  --vxe-ui-table-row-height-small: 40px;
+  --vxe-ui-table-row-height-mini: 40px;
+  --vxe-ui-table-cell-height: 40px;
+  --vxe-ui-font-primary-color: var(--rp-pine);
+  --vxe-ui-layout-background-color: var(--rp-surface);
+  --vxe-ui-table-background-color: var(--rp-surface);
+  --vxe-ui-table-header-background-color: var(--rp-overlay);
+  --vxe-ui-table-row-hover-background-color: var(--rp-hl-low);
+  --vxe-ui-table-row-striped-background-color: var(--rp-hl-low);
+  --vxe-ui-table-row-current-background-color: var(--rp-hl-low);
+  --vxe-ui-table-border-color: var(--rp-line);
+  --vxe-ui-table-header-font-color: var(--rp-text);
+  --vxe-ui-base-popup-background-color: var(--rp-surface);
+  font-size: 13px;
+  color: var(--app-text);
+}
+
+.vxe-table .vxe-table--header-wrapper,
+.vxe-table .vxe-header--column,
+.vxe-table .vxe-table--header {
+  background: var(--rp-overlay) !important;
+}
+
+/* --rp-overlay 在暗色是半透明白；叠在 VXE 多层表头容器上会变浅灰。
+   暗色表头改用 base，保持和卡片一致的深色层级。 */
+html.dark .vxe-table .vxe-table--header-wrapper,
+html.dark .vxe-table .vxe-header--column,
+html.dark .vxe-table .vxe-table--header {
+  background: var(--rp-base) !important;
+}
+
+.vxe-table .vxe-header--column {
+  height: 38px;
+  color: var(--rp-text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.vxe-table .vxe-header--column,
+.vxe-table .vxe-body--column {
+  border-right: 0 !important;
+}
+
+.vxe-table .vxe-body--column {
+  border-bottom: 1px solid var(--rp-line) !important;
+}
+
+.vxe-table .vxe-body--row.row--hover,
+.vxe-table .vxe-body--row:hover {
+  background: var(--rp-hl-low) !important;
+}
+
+.vxe-table--border-line,
+.vxe-table--render-default .vxe-table--border-line {
+  display: none !important;
+}
+
+.vxe-table .vxe-table--body-wrapper,
+.vxe-table .vxe-table--header-wrapper {
+  border: 0 !important;
+}
+
+.vxe-table .vxe-cell {
+  padding: 0 12px !important;
+  font-size: 12.5px;
+  line-height: 40px !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.vxe-table .vxe-header--column .vxe-cell {
+  height: 38px !important;
+  min-height: 0 !important;
+  line-height: 38px !important;
+}
+
+.vxe-table .vxe-header--column {
+  --vxe-ui-table-cell-height: 38px !important;
+  height: 38px !important;
+}
+
+.vxe-table .vxe-body--column {
+  --vxe-ui-table-cell-height: 40px !important;
+  height: 40px !important;
+}
+
+.vxe-table .vxe-body--column .vxe-cell {
+  height: 40px !important;
+  min-height: 0 !important;
+}
+
+/* 行内展开/动态行高：vxe 标记 col--rs-height 的行放开固定 40px，避免多行内容被截断 */
+.vxe-table .vxe-body--column.col--rs-height,
+.vxe-table .vxe-body--column.col--rs-height .vxe-cell {
+  height: auto !important;
+  min-height: 40px !important;
+}
+
+.table-card {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.table-card .vxe-table {
+  border-radius: 6px;
+}
+
+.table-card .vxe-table--body-wrapper,
+.table-card .vxe-table--header-wrapper {
+  background: var(--rp-surface) !important;
+}
+
+.vxe-table .vxe-body--row.row--current {
+  background: var(--app-primary-soft) !important;
+}
+
+.vxe-pager {
+  font-size: 12px;
+  color: var(--app-muted);
+}
+
+/* 侧边栏：暖底、青绿激活态，不再用整块蓝色 */
+.sidebar-container {
+  background: var(--rp-hl-low) !important;
+  border-right: 1px solid var(--app-border) !important;
+}
+
+html.dark .sidebar-container {
+  background: var(--rp-base) !important;
+}
+
+.sidebar-container .el-menu-item,
+.sidebar-container .el-sub-menu__title {
+  height: 42px;
+  margin: 2px 8px;
+  border-radius: 8px;
+  color: var(--rp-text);
+}
+
+.sidebar-container .el-menu-item:hover,
+.sidebar-container .el-sub-menu__title:hover {
+  background: var(--rp-hl-low) !important;
+}
+
+.sidebar-container .el-menu-item.is-active {
+  color: var(--app-primary) !important;
+  font-weight: 600;
+  background: var(--rp-hl-low) !important;
+}
+
+.sidebar-container .el-menu-item.is-active::after {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 0;
+  width: 3px;
+  content: "";
+  background: var(--app-primary);
+  border-radius: 0 3px 3px 0;
+}
+
+/* pure-admin 默认用主色实心药丸，这里改成柔和青绿底 */
+.sidebar-container .el-menu-item.is-active.nest-menu::before,
+.sidebar-container .is-active.submenu-title-noDropdown.outer-most::before {
+  display: none !important;
+}
+
+.sidebar-container.sidebar-container .el-menu-item.is-active.nest-menu,
+.sidebar-container.sidebar-container .is-active.submenu-title-noDropdown.outer-most {
+  background: var(--rp-hl-low) !important;
+  border-radius: 8px !important;
+}
+
+.sidebar-container .el-menu-item.is-active.nest-menu > * {
+  color: var(--app-primary) !important;
+}
+
+html.dark .sidebar-container .el-menu-item.is-active.nest-menu::before,
+html.dark .sidebar-container .is-active.submenu-title-noDropdown.outer-most::before {
+  background: var(--rp-hl-low) !important;
+}
+
+html.dark .sidebar-container .el-menu-item.is-active.nest-menu > * {
+  color: var(--rp-pine) !important;
+}
+
+html.dark .sidebar-container .el-menu-item,
+html.dark .sidebar-container .el-sub-menu__title {
+  color: var(--rp-text);
+}
+
+html.dark .sidebar-container .el-menu-item:hover,
+html.dark .sidebar-container .el-sub-menu__title:hover {
+  background: var(--rp-hl-low) !important;
+}
+
+html.dark .sidebar-container .el-menu-item.is-active {
+  background: var(--rp-hl-low) !important;
+}
+
+/* 详情弹窗：可拖拽 + 右下角可缩放；内容在弹窗内部滚动 */
+.detail-dialog {
+  display: flex;
+  flex-direction: column;
+  width: 62vw;
+  height: 58vh;
+  min-width: 640px;
+  min-height: 420px;
+  max-width: 96vw;
+  max-height: 92vh;
+  box-sizing: border-box;
+  border-radius: 8px;
+  resize: both;
+  overflow: hidden;
+}
+
+.detail-dialog .el-dialog__header {
+  flex: 0 0 auto;
+  padding: 18px 22px 10px;
+}
+
+.detail-dialog .el-dialog__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+  padding: 8px 22px 20px;
+  overflow: auto;
+}
+
+.detail-dialog .el-descriptions__body,
+.detail-dialog .el-descriptions__table {
+  background: transparent;
+  border: 0;
+}
+
+.detail-dialog .el-descriptions__cell {
+  border: 0 !important;
+  border-bottom: 1px solid var(--rp-line) !important;
+  padding: 10px 12px !important;
+}
+
+.detail-dialog .el-descriptions__label {
+  width: 170px;
+  color: var(--app-muted) !important;
+  font-weight: 400 !important;
+  background: var(--app-card-soft) !important;
+}
+
+
+/* 侧边栏宽度可拖拽：内容区 / 顶栏跟随 CSS 变量 */
+body[layout="vertical"] .app-wrapper:not(.hideSidebar) {
+  .sidebar-container {
+    width: var(--app-sidebar-width, 210px) !important;
+    min-width: 200px;
+  }
+
+  .main-container {
+    margin-left: var(--app-sidebar-width, 210px);
+  }
+
+  .fixed-header {
+    width: calc(100% - var(--app-sidebar-width, 210px));
+  }
+}
+
+.sidebar-resizer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1002;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 8px;
+  cursor: col-resize;
+  background: transparent;
+  transition: background 0.15s ease;
+}
+
+.sidebar-resizer:hover,
+.sidebar-resizer.dragging {
+  background: color-mix(in srgb, var(--app-primary) 20%, transparent);
+}
+
+
+/* 拖动侧边栏时文字不换行，超出部分省略 */
+.sidebar-container .el-menu-item,
+.sidebar-container .el-sub-menu__title,
+.sidebar-container .el-menu-item > div,
+.sidebar-container .sidebar-title {
+  white-space: nowrap;
+}
+
+.sidebar-container .el-menu-item > div {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+/* 顶部：标签选择器与右侧工具合并为一行，去掉面包屑主标题 */
+.fixed-header {
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100% !important;
+  height: 56px;
+  padding: 0 12px 0 0;
+  background: var(--app-card) !important;
+  border-bottom: 0;
+  box-shadow: none;
+}
+
+.fixed-header .navbar {
+  order: 2;
+  flex: 0 0 auto;
+  width: auto !important;
+  height: 56px;
+  margin-left: auto;
+  background: transparent !important;
+  border: 0;
+  box-shadow: none !important;
+}
+
+.theme-mode-group {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  padding: 2px;
+  background: var(--app-card-soft);
+  border-radius: 8px;
+}
+
+.theme-mode-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  color: var(--app-text-secondary);
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+}
+
+.theme-mode-button:hover {
+  color: var(--app-text);
+  background: var(--app-card);
+}
+
+.theme-mode-button.active {
+  color: var(--app-primary);
+  background: var(--app-card);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 8%);
+}
+
+.table-card > .el-card__body {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 0;
+  padding-bottom: 0;
+}
+
+.table-card .table-fill {
+  flex: 1 1 0;
+  min-height: 0;
+  height: 100%;
+}
+
+/* ===== 表底吸附条：镜像横向滚动条 + 分页器 =====
+   表格视图滚动的是页面容器（.table-mode），dock 用 sticky bottom 吸在
+   可视区下沿，翻页与横向拖动始终可达，不必滚到表格末尾。 */
+.app-table-shell {
+  display: flex;
+  flex-direction: column;
+  /* 父级给了定高（卡片内表格）时撑满，否则表格取内容高度；
+     单张大表的表格卡在页面滚动模型里会被覆盖成 auto */
+  height: 100%;
+  min-height: 0;
+}
+
+.app-table-dock {
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  background: var(--rp-surface, #fff);
+  border-top: 1px solid var(--rp-line, rgba(0, 0, 0, 0.06));
+}
+
+.app-table-hscroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  height: 12px;
+  scrollbar-width: thin;
+}
+
+.app-table-hscroll::-webkit-scrollbar {
+  height: 8px;
+}
+
+.app-table-hscroll__inner {
+  height: 1px;
+}
+
+.app-table-dock .app-pager {
+  margin: 0;
+  padding: 3px 12px 5px;
+  border-top: none;
+}
+
+/* 卡片内定高表格（会话结构等多表栅格页）：表体在剩余高度内滚动、表头常驻 */
+.table-mode .structure-grid .app-table-shell,
+.table-mode .grid-table-scroll .app-table-shell {
+  height: 100%;
+  min-height: 0;
+}
+
+.table-mode .structure-grid .vxe-table,
+.table-mode .grid-table-scroll .vxe-table,
+.table-mode .structure-grid .vxe-table--layout-wrapper,
+.table-mode .grid-table-scroll .vxe-table--layout-wrapper {
+  height: 100% !important;
+  max-height: 100% !important;
+}
+
+/* 表体在卡片内固定可用高度内滚动：卡片 432 - 卡头 42 - 表头 38 - 吸附条 12 = 340；
+   长连接 Top 卡片 384 对应 292。表头在表体之外，天然常驻。 */
+.table-mode .structure-grid .panel .vxe-table--body-wrapper,
+.table-mode .structure-grid .panel .vxe-table--body-inner-wrapper {
+  height: auto !important;
+  max-height: 340px !important;
+  overflow-y: auto !important;
+  overflow-x: auto !important;
+}
+
+.table-mode .structure-grid .longest-panel .vxe-table--body-wrapper,
+.table-mode .structure-grid .longest-panel .vxe-table--body-inner-wrapper {
+  max-height: 292px !important;
+}
+
+/* VXE 的横向滚动默认由虚拟 x-handle 代理，但当前版本在固定右列场景下
+   body 内层已经是 overflow-x:scroll；把内层恢复为可滚动的原生容器，
+   并收起不可用的虚拟 x 条，避免宽表右侧列不可达。 */
+.vxe-table--body-inner-wrapper {
+  overflow-x: auto !important;
+  overflow-y: auto !important;
+  overscroll-behavior-x: none;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin !important;
+  scrollbar-color: var(--rp-hl-high) transparent;
+}
+
+.vxe-table--body-wrapper {
+  overscroll-behavior-x: none;
+}
+
+.vxe-table--body-inner-wrapper::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.vxe-table--body-inner-wrapper::-webkit-scrollbar-thumb {
+  background: var(--rp-hl-high);
+  border-radius: 5px;
+}
+
+.vxe-table--body-inner-wrapper::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 固定右列：
+   - wrapper 不设 overflow:hidden，否则内部 sticky 表头无法吸附页面；
+   - 表头/表体各自裁切且宽度跟随固定列，内部表格不再单独横向滚动；
+   - 表头内容整体右对齐，保证显示的是固定列而不是整张表最左侧的列。 */
+.vxe-table--fixed-right-wrapper {
+  overflow: visible !important;
+}
+
+.vxe-table--fixed-right-wrapper > .vxe-table--header-wrapper {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+}
+
+.vxe-table--fixed-right-wrapper > .vxe-table--header-wrapper > .vxe-table--header-inner-wrapper {
+  display: flex !important;
+  justify-content: flex-end !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+}
+
+.vxe-table--fixed-right-wrapper > .vxe-table--header-wrapper .vxe-table--header {
+  flex: 0 0 auto;
+}
+
+.vxe-table--fixed-right-wrapper > .vxe-table--body-wrapper,
+.vxe-table--fixed-right-wrapper > .vxe-table--body-wrapper > .vxe-table--body-inner-wrapper {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: hidden !important;
+}
+
+/* 只保留 VXE 的一套自绘滚动条：表格根节点不允许再溢出，
+   否则会对 fixed-right 表格再生成一条根级滚动条（最后冻结列下方那条）。
+   原生滚动条全部隐藏，滚动由 VXE 的 x/y handle 代理；body-inner 仍负责
+   实际滚动，mousewheel 和拖拽 handle 都可用。 */
+.vxe-table {
+  overflow: hidden !important;
+}
+
+.vxe-table--body-inner-wrapper {
+  overflow: scroll !important;
+  scrollbar-width: none !important;
+}
+
+.vxe-table--body-inner-wrapper::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+.vxe-table--scroll-x-virtual,
+.vxe-table--scroll-y-virtual,
+.vxe-table--scroll-x-wrapper,
+.vxe-table--scroll-y-wrapper,
+.vxe-table--scroll-x-handle,
+.vxe-table--scroll-y-handle,
+.vxe-table--scroll-x-space,
+.vxe-table--scroll-y-space,
+.vxe-table--scroll-x-handle-appearance,
+.vxe-table--scroll-y-handle-appearance,
+.vxe-table--scroll-x-left-corner,
+.vxe-table--scroll-x-right-corner,
+.vxe-table--scroll-y-top-corner,
+.vxe-table--scroll-y-bottom-corner {
+  display: block !important;
+}
+
+.vxe-table--header-inner-wrapper {
+  overflow-x: hidden !important;
+  scrollbar-width: none !important;
+}
+
+.vxe-table--header-inner-wrapper::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* 小卡片表格的底部要给 VXE 横向滚动条留出完整高度，否则卡片圆角
+   会裁掉滚动条下半部分（DNS 解析分析、识别覆盖等 250/300px 卡片）。 */
+.el-card.panel .table-fill {
+  box-sizing: border-box;
+  padding-bottom: 14px;
+}
+
+
+/* ===== 布局刻度（可视化视图与表格视图双密度） ===== */
+:root {
+  --viz-max: 1560px;
+  --viz-block-gap: 20px;
+  --viz-card-gap: 16px;
+  --viz-pad: 24px;
+  --viz-chart-card-height: 400px;
+  --table-pad: 12px;
+}
+
+/* 宽屏留白：内容区更透气，卡片之间不再挤在一起 */
+@media (min-width: 1280px) and (max-width: 1599.98px) {
+  :root {
+    --viz-pad: 28px;
+    --viz-block-gap: 24px;
+    --viz-card-gap: 18px;
+  }
+}
+
+@media (min-width: 1600px) {
+  :root {
+    --viz-pad: 32px;
+    --viz-block-gap: 28px;
+    --viz-card-gap: 20px;
+  }
+}
+
+/* KPI 行：统一高度与列数跳变（5→4→3→2） */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(248px, 100%), 1fr));
+  gap: 16px;
+}
+
+.kpi-grid > * {
+  min-height: 96px;
+}
+
+@media (max-width: 1280px) {
+  .kpi-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+    gap: 12px;
+  }
+}
+
+@media (max-width: 820px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+/* 可视化卡片头：标题左、控件右，供 RankBars/DonutCard/WaffleGrid 等卡片复用 */
+
+/* 可视化视图：页面高度放开，由 app-main 的 el-scrollbar 自然滚动；
+   表格视图保持「固定高度 + 表格内滚」不变。 */
+/* 筛选行里与 QueryForm 同宽的文字标签，跨页不跳动 */
+.field-label {
+  flex: none;
+  font-size: 13px;
+  color: var(--rp-text-2, var(--rp-text));
+  white-space: nowrap;
+}
+
+.viz-page {
+  height: auto !important;
+  min-height: calc(100vh - var(--app-header-height, 52px));
+  overflow: visible !important;
+  max-width: var(--viz-max);
+  margin-inline: auto;
+  padding: var(--viz-pad) !important;
+  gap: var(--viz-block-gap) !important;
+}
+
+/* 表格视图：与可视化共用同一水平框架（同限宽、同左右内边距），
+   只压缩块间距与表格内部密度，切换视图时页面元素不横向跳动。 */
+.table-mode {
+  max-width: var(--viz-max);
+  margin-inline: auto;
+  padding: var(--viz-pad) !important;
+  /* 与可视化同块间距：切换形态时磁贴的纵向位置不跳动 */
+  gap: var(--viz-block-gap) !important;
+}
+
+.table-mode .table-card :deep(.el-card__body),
+.table-mode .table-card .el-card__body {
+  padding: 0;
+}
+
+/* 表格视图：紧凑密度 + 表格卡去外壳，把宽度全部让给数据 */
+.table-mode .table-card {
+  border-radius: 10px;
+}
+
+.table-mode .table-card .el-card__body {
+  padding: 0;
+}
+
+.table-mode .vxe-table {
+  --vxe-ui-table-row-height-small: 34px;
+  --vxe-ui-table-row-height-default: 38px;
+  --vxe-ui-table-row-height-medium: 40px;
+}
+
+.table-mode .vxe-table .vxe-body--column,
+.table-mode .vxe-table .vxe-header--column {
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+.table-mode .vxe-table .vxe-table--header-wrapper {
+  border-bottom: 1px solid var(--rp-line);
+}
+
+/* 明细表在表格视图里占满剩余高度，不用页面滚动 */
+.table-mode .table-card {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* 表格形态：页面本身是隐形滚动容器（表头吸附 + 表底吸附条）。
+   只作用于「单张大表」的表格卡；卡片内多表格的栅格页（会话结构等）
+   保持表内滚动，否则表格被撑到几千 px 后卡片裁切、表内滚不动。 */
+.table-mode {
+  height: calc(100vh - var(--app-header-height, 52px)) !important;
+  min-height: 0;
+  /* 顶部不留内边距：否则吸附表头上方会漏出正在滚动的表格行；
+     底部同理，否则表底吸附条会被容器内边距顶离视口下沿 */
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  /* 表格视图自身是纵向滚动容器，原生滚动条会占宽；预留同宽滚动条槽并
+     抵扣右侧内边距，保持与可视化模式相同的右边缘（滚动条宽约 10px）。 */
+  scrollbar-gutter: stable;
+  padding-right: calc(var(--viz-pad) - 10px) !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+.table-mode > :first-child {
+  margin-top: var(--viz-pad);
+}
+
+/* 卡片与表体不再定高：行数决定高度，滚动交给页面容器 */
+.table-mode .table-card,
+.table-mode .table-card .el-card__body,
+.table-mode .table-card .table-fill,
+.table-mode .table-card .app-table-shell {
+  flex: 0 0 auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+
+/* 单张大表的页面：数据少或无数据时表格卡也吃满剩余高度，分页仍贴底；
+   数据多时卡片随内容增长，滚动交给页面容器。 */
+.table-mode.single-table-page .table-card {
+  flex: 1 1 auto !important;
+  min-height: auto !important;
+}
+
+.table-mode.single-table-page .table-card .el-card__body,
+.table-mode.single-table-page .table-card .table-fill,
+.table-mode.single-table-page .table-card .app-table-shell {
+  flex: 1 1 auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+/* 表头所在的上层容器必须放开 overflow，sticky 才能相对页面容器定位；
+   宽度锁到 100%，vxe 才会按卡片宽度压缩列而不是按内容自然宽撑开 */
+.table-mode .table-card .vxe-table,
+.table-mode .table-card .vxe-table--layout-wrapper,
+.table-mode .table-card .vxe-table--render-wrapper,
+.table-mode .table-card .vxe-table--viewport-wrapper,
+.table-mode .table-card .vxe-table--main-wrapper {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+/* 表体保留横向滚动（宽表可拖动），纵向不再滚动 */
+.table-mode .table-card .vxe-table--body-wrapper,
+.table-mode .table-card .vxe-table--body-inner-wrapper {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow-x: auto !important;
+}
+
+/* vxe 的虚拟滚动占位（scroll-y/scroll-x virtual）在「页面滚动」模型下
+   会在最后一行之后留一段空白，且高度只增不减；隐藏后表格高度=表头+行高 */
+.table-mode .table-card .vxe-table--scroll-y-virtual,
+.table-mode .table-card .vxe-table--scroll-x-virtual,
+.table-mode .table-card .vxe-table--scroll-y-wrapper,
+.table-mode .table-card .vxe-table--row-expanded-wrapper {
+  display: none !important;
+}
+
+.table-mode .table-card .vxe-table--header-wrapper {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: var(--rp-surface, #fff);
+  border-bottom: 1px solid var(--rp-line);
+}
+
+/* 可视化视图隐藏明细表卡（页面用 v-if 时该规则是兜底） */
+.viz-page .table-card {
+  display: none !important;
+}
+
+/* 可视化卡片统一头部与内边距，避免各页 13/15px 混用 */
+.viz-page .el-card__header {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 46px;
+  padding: 10px 20px;
+}
+
+.viz-page .el-card__header .panel-head,
+.viz-page .el-card__header .card-head {
+  display: flex;
+  flex: 1 1 auto;
+  gap: 10px;
+  align-items: baseline;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.viz-page .el-card__body {
+  padding: 16px 20px;
+}
+
+/* 内容很少的整宽卡也保底高度，避免 14:1 的细长条 */
+.viz-page .el-card.tall-card {
+  min-height: 220px;
+}
+
+.viz-page .el-card.tall-card .rank-facts {
+  align-content: center;
+}
+
+/* 含图表的卡片保底高度，杜绝细长条 */
+.viz-page .el-card:has(canvas) {
+  min-height: 240px;
+}
+
+/* 可视化栅格：自动列数，单列宽度不小于 420，最多 3 列 */
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+  gap: var(--viz-card-gap);
+}
+
+.viz-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--viz-card-gap);
+}
+
+.viz-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--viz-card-gap);
+}
+
+@media (max-width: 1280px) {
+  .viz-page {
+    padding: 20px !important;
+  }
+
+  .viz-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1024px) {
+  .viz-grid-2,
+  .viz-grid-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 820px) {
+  .viz-page {
+    padding: 16px !important;
+    gap: 14px !important;
+  }
+
+  .viz-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* 图表模式下隐藏的表格卡不参与布局，避免残留高度 */
+.viz-page .table-card {
+  display: none;
+}
+
+.chart-head {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chart-head .chart-title {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--rp-text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chart-head .chart-tools {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  align-items: center;
+}
+
+.fixed-header .navbar .breadcrumb-container {
+  display: none !important;
+}
+
+.fixed-header .tags-view {
+  order: 1;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 56px;
+  background: transparent !important;
+  border: 0 !important;
+}
+
+.fixed-header .tags-view .scroll-container {
+  display: flex;
+  align-items: center;
+  height: 56px;
+  padding: 0;
+}
+
+.fixed-header .tags-view .scroll-item {
+  height: 30px;
+  margin: 0 6px 0 0;
+  padding: 0 12px;
+  line-height: 30px;
+  color: var(--app-text-secondary);
+  background: var(--app-card-soft);
+  border: 1px solid transparent;
+  border-radius: 999px;
+}
+
+.fixed-header .tags-view .scroll-item.is-active {
+  color: var(--app-primary-text);
+  background: var(--app-primary-soft);
+  border-color: var(--rp-line);
+}
+
+.fixed-header .tags-view .schedule-active {
+  display: none !important;
+}
+
+.fixed-header .tags-view .tag-title {
+  font-size: 12px;
+  line-height: 30px;
+}
+
+.fixed-header .tags-view .scroll-item > svg {
+  width: 14px;
+  height: 14px;
+}
+
+.app-main {
+  padding-top: 56px !important;
+}
+
+
+.sidebar-resizing .sidebar-container,
+.sidebar-resizing .main-container,
+.sidebar-resizing .fixed-header {
+  transition: none !important;
+}
+
+
+/* 标签栏两端的分隔线与阴影不再需要 */
+.fixed-header .tags-view,
+.fixed-header .tags-view .arrow-left,
+.fixed-header .tags-view .arrow-right {
+  border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+/* logo 移到顶栏后，侧边栏从顶栏下方开始，并隐藏原来的侧边栏 logo */
+@media (min-width: 768px) {
+  body[layout="vertical"] .sidebar-container {
+    top: 56px;
+    height: calc(100% - 56px);
+  }
+}
+
+.sidebar-container .sidebar-logo-container {
+  display: none;
+}
+
+.sidebar-container.has-logo .el-scrollbar.pc {
+  height: 100%;
+}
+
+
+
+/* 折叠后侧边栏宽度为 0，三角形按钮留在屏幕左边缘 */
+body[layout="vertical"] .app-wrapper.hideSidebar .sidebar-container {
+  display: none !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  border: 0;
+  transform: none !important;
+}
+
+
+
+
+/* 侧边栏完全隐藏后内容从左边开始，不留宽度残留 */
+body[layout="vertical"] .app-wrapper.hideSidebar .main-container {
+  margin-left: 0 !important;
+}
+
+/* 移动端磁贴（KPI）每行最多两个，避免挤压 */
+@media (max-width: 640px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+}
+
+/* 表格壳：只保留卡片一层边框，表格内部铺满、分页独占一行 */
+.viz-page .table-toolbar,
+.table-mode .table-toolbar,
+.table-toolbar {
+  display: flex;
+  flex: none;
+  gap: 12px;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 0 8px;
+}
+
+.table-card > .el-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.table-card .table-fill {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.table-card .vxe-table--body-wrapper,
+.table-card .vxe-table--header-wrapper {
+  overflow-x: hidden;
+}
+
+.table-card .app-pager {
+  flex: none;
+  padding: 6px 12px;
+}
+
+/* 图表卡片：标题栏固定、内容区吃满剩余高度，避免图只占上半部分 */
+.viz-page .el-card,
+.table-mode .el-card {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 标准图表卡片统一外高。紧凑状态卡（saved-views/reports/export-jobs）和
+   纯表格卡不在范围内；表头 + body 的旧页面级定高由这里统一覆盖。 */
+.viz-page .el-card:has(.chart-head):not(:has(.vxe-table)),
+.dashboard-page .el-card:has(.chart-head),
+.detail-page .el-card:has(.chart-head):not(:has(.vxe-table)) {
+  display: flex;
+  flex-direction: column;
+  height: var(--viz-chart-card-height, 400px);
+  min-height: 0;
+}
+
+.viz-page .el-card:has(.chart-head):not(:has(.vxe-table)) > .el-card__body,
+.dashboard-page .el-card:has(.chart-head) > .el-card__body,
+.detail-page .el-card:has(.chart-head):not(:has(.vxe-table)) > .el-card__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+}
+
+.viz-page .el-card > .el-card__body,
+.table-mode .el-card > .el-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.viz-page .el-card__body > .re-chart.is-fill {
+  min-height: 180px;
+}
+
+/* 移动端全屏只保留卡片本体，内容区与图表吃满屏幕。 */
+.el-card:fullscreen {
+  display: flex !important;
+  flex-direction: column;
+  width: 100vw !important;
+  height: 100vh !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  overflow: hidden;
+  border-radius: 0 !important;
+}
+
+.el-card:fullscreen > .el-card__body {
+  display: flex !important;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  max-height: none !important;
+}
+
+.el-card:fullscreen > .el-card__body > :only-child {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100% !important;
+}
+
+/* 两种模式的块间距一致，切换时不发生纵向跳动 */
+.table-mode {
+  gap: var(--viz-block-gap) !important;
+}
+
+/* 纯 admin 的 .el-scrollbar__view 默认 overflow:hidden，会把超出一屏的
+   内容直接裁掉（滚动条到不了底）。滚动由 .el-scrollbar__wrap 负责，
+   view 放开裁切不会造成双滚动。 */
+.el-scrollbar__view {
+  overflow: visible !important;
+}
+
+/* ------------------------------------------------------------------
+   移动端（≤640px）显示修正：审计发现的具体问题逐项处理
+   1) 视图切换 segmented 超出右边缘 28px
+   2) KPI 数值/说明被截断（大数字与长 hint）
+   3) 排行标签被压到看不全
+   4) admin 标签页与描述列表超出视口
+   5) 小触控目标 < 30px
+------------------------------------------------------------------ */
+@media (max-width: 640px) {
+  /* 1. 标题行允许换行，切换控件不再顶出右边缘 */
+  .view-head {
+    flex-wrap: wrap;
+    row-gap: 8px;
+    align-items: center;
+  }
+
+  .view-head__left {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .el-segmented__item {
+    padding: 0 8px !important;
+    font-size: 12px !important;
+    min-height: 32px;
+  }
+
+  /* 2. KPI：数值缩放、说明允许两行，不再省略号截断 */
+  .kpi-value {
+    font-size: clamp(18px, 5.2vw, 26px) !important;
+    line-height: 1.2;
+    word-break: break-word;
+  }
+
+  .kpi-hint,
+  .kpi-label {
+    overflow: visible !important;
+    text-overflow: clip !important;
+    white-space: normal !important;
+    line-height: 1.35;
+  }
+
+  /* 3. 排行标签：给足空间再省略 */
+  .rank-bar .l,
+  .rank-fact .l {
+    min-width: 0;
+    max-width: 58vw;
+  }
+
+  /* 4. 标签页/描述列表在窄屏可滚动、可换行 */
+  .el-tabs__nav-wrap {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .el-descriptions__body,
+  .el-descriptions__table {
+    display: block !important;
+    width: 100% !important;
+    overflow-x: auto;
+  }
+
+  .el-descriptions__cell {
+    display: block !important;
+    min-width: 0 !important;
+  }
+
+  /* 5. 触控目标不小于 32px */
+  .el-button:not(.is-text) {
+    min-height: 32px;
+  }
+
+  /* 段落/说明性文字不超出视口 */
+  p,
+  .page-hint,
+  .head-hint {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* 移动端第二轮修正（依据 CDP 移动视口审计第二轮结果） */
+@media (max-width: 640px) {
+  /* 排行条目：窄屏把辅助信息换到第二行，主名称拿到整行宽度，
+     避免 IPv6/MAC 这类长标签被压成省略号（实测被裁 100–248px） */
+  .rank-bar .top,
+  .rank-fact {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    row-gap: 2px;
+  }
+
+  .rank-bar .top .p,
+  .rank-fact .p {
+    grid-column: 1 / -1;
+    font-size: 10px !important;
+    color: var(--rp-subtle);
+  }
+
+  .rank-bar .l,
+  .rank-fact .l {
+    max-width: none !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    line-height: 1.35;
+  }
+
+  /* KPI 数值：允许换行不裁切（实测 quality 大数字被裁 81px） */
+  .kpi-value,
+  .kpi-card .value {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    overflow-wrap: anywhere;
+  }
+
+  .kpi-card,
+  .kpi-grid > * {
+    min-width: 0;
+  }
+
+  /* 管理页：标签页横向滚动，表格列不再把页面顶宽 */
+  .admin-tabs .el-tabs__nav-wrap,
+  .el-tabs__nav-wrap {
+    overflow-x: auto !important;
+  }
+
+  .admin-tabs .el-tabs__content,
+  .el-tab-pane {
+    min-width: 0;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  /* 管理页：标签栏与内容区一律不超出视口 */
+  .admin-page {
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+
+  .admin-page .el-tabs {
+    max-width: 100%;
+  }
+
+  .admin-page .el-tabs__nav-wrap {
+    overflow-x: auto !important;
+    overflow-y: hidden;
+  }
+
+  .admin-page .el-tabs__nav-scroll {
+    overflow-x: auto !important;
+  }
+
+  .admin-page .el-tab-pane,
+  .admin-page .el-tabs__content {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .admin-page table,
+  .admin-page .vxe-table {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  /* 管理页内的 el-table：让表格自身成为滚动容器，colgroup 不再撑破页面 */
+  .admin-page .el-table,
+  .admin-page .el-table__inner-wrapper,
+  .admin-page .el-table__body-wrapper {
+    max-width: 100%;
+    overflow-x: auto !important;
+  }
+}
+
+@media (max-width: 640px) {
+  /* 管理页内 vxe 表格：把宽度约束在容器内，由 vxe 自身横向滚动承载 */
+  .admin-page .vxe-table,
+  .admin-page .vxe-table--main-wrapper,
+  .admin-page .vxe-table--body-wrapper,
+  .admin-page .vxe-table--header-wrapper,
+  .admin-page .vxe-table--body-inner-wrapper {
+    max-width: 100% !important;
+  }
+
+  .admin-page .vxe-table--body-wrapper,
+  .admin-page .vxe-table--header-wrapper {
+    overflow-x: auto !important;
+  }
+
+  .admin-page .el-tab-pane,
+  .admin-page .admin-body,
+  .admin-page .tab-pane {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  /* 标签栏：真正的滚动层是 nav-scroll，不是 nav-wrap */
+  .el-tabs__nav-scroll {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .el-tabs__nav-wrap {
+    overflow: hidden !important;
+  }
+
+  /* 抽屉/弹层不超过视口宽度 */
+  .el-drawer {
+    max-width: 100vw !important;
+  }
+
+  .el-drawer__body {
+    overflow-x: hidden;
+  }
+
+  .el-drawer .vxe-table,
+  .el-drawer .vxe-table--main-wrapper,
+  .el-drawer .vxe-table--body-wrapper,
+  .el-drawer .vxe-table--header-wrapper {
+    max-width: 100% !important;
+  }
+}
+
+@media (max-width: 640px) {
+  /* 标签项换行显示，而不是横向溢出（管理页 6 个标签在 375px 下放不下） */
+  .el-tabs__nav {
+    flex-wrap: wrap !important;
+    white-space: normal !important;
+  }
+
+  .el-tabs__item {
+    white-space: normal !important;
+    height: auto !important;
+    line-height: 20px;
+    padding: 8px 10px !important;
+  }
+
+  .el-tabs__active-bar {
+    display: none;
+  }
+
+  /* 抽屉内容整体可滚动，内部宽表由抽屉承载滑动 */
+  .el-drawer__body {
+    overflow: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .el-drawer .vxe-table--body-wrapper,
+  .el-drawer .vxe-table--header-wrapper {
+    overflow-x: auto !important;
+  }
+}
+
+
+@media (max-width: 640px) {
+  /* 表格容器：窄屏由容器承担横向滚动，避免列被裁掉看不到（审计：
+     export-jobs/saved-views/reports/admin 的列超出视口 82–812px） */
+  .table-mode,
+  .table-fill,
+  .table-card,
+  .admin-page .el-tab-pane,
+  .el-tab-pane {
+    overflow-x: auto !important;
+    min-width: 0;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .table-mode .vxe-table,
+  .table-fill .vxe-table,
+  .table-card .vxe-table,
+  .el-tab-pane .vxe-table {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  /* 导出任务/定时报表等「整页定高」布局在窄屏改为随内容流动，
+     否则卡片被拉高、图表容器留白（实测 500px 空卡片） */
+  .export-page,
+  .reports-page,
+  .saved-page,
+  .admin-page {
+    height: auto !important;
+    min-height: calc(100vh - var(--app-header-height, 52px));
+    padding-bottom: 24px;
+  }
+
+  .export-page .el-card,
+  .export-page .status-card,
+  .export-page .table-card {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+
+  .export-page .el-card__body {
+    flex: 0 0 auto !important;
+    height: auto !important;
+  }
+
+  /* 图表容器在窄屏给定最小高度，避免塌成 0 */
+  .el-card__body > .re-chart,
+  .el-card__body [class*="chart"] {
+    min-height: 160px;
+  }
+}
+
+
+@media (max-width: 640px) {
+  /* 图例/条目里的短标签在窄屏被压成 2–30px 宽（dns、session-structure
+     实测 "HTTPS (65)"、"FIN 正常关闭"），改为允许换行不裁切 */
+  .el-card__body span,
+  .el-card__body .l {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    overflow-wrap: anywhere;
+  }
+
+  /* 但表格内的单元格保持单行省略，避免行高暴涨 */
+  .vxe-table span,
+  .vxe-table .vxe-cell {
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+}
+
+@media (max-width: 640px) {
+  /* 榜单/构成条目：窄屏改为竖向排列，长标签整行换行（dns-analysis
+     的「重复率（60s 内再次查询）」被压到 82px 宽） */
+  .rank-fact {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 2px !important;
+  }
+
+  .rank-fact .l {
+    max-width: 100% !important;
+    white-space: normal !important;
+    overflow: visible !important;
+  }
+}
+
+@media (max-width: 640px) {
+  /* RatioMeter：标签列固定 82px 导致长中文标签被裁（dns-analysis
+     「重复率（60s 内再次查询）」），窄屏改为自适应 + 允许换行 */
+  .ratio-meter .top {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    gap: 8px;
+  }
+
+  .ratio-meter .l {
+    max-width: none !important;
+    white-space: normal !important;
+    overflow: visible !important;
+  }
+}
+
+
+/* ------------------------------------------------------------------
+   移动端表格不可见/被截断（真机反馈）：
+   根因是各页 .xxx-page 设为 height:100% + overflow:hidden，而表格
+   卡片在 flex 里高度链塌陷到 0–29px，表体（800px+）溢出卡片后被
+   外层 overflow:hidden 裁掉，页面又无法滚动。
+   处理：页面改随内容流动，表格卡片给视口相关的可用高度并内部滚动。
+------------------------------------------------------------------ */
+@media (max-width: 768px) {
+  [class$="-page"],
+  .table-mode,
+  .viz-mode {
+    height: auto !important;
+    min-height: calc(100vh - var(--app-header-height, 52px)) !important;
+    overflow: visible !important;
+  }
+
+  .table-card {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  .table-card .el-card__body {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+
+  /* 表格本体给一个可用的视口高度，行可见且内部纵向滚动 */
+  .table-card .vxe-table,
+  .table-card .vxe-table--render-wrapper {
+    height: min(62vh, 520px) !important;
+  }
+
+  .table-card .vxe-table--body-wrapper {
+    max-height: none !important;
+  }
+
+  /* 主滚动容器允许滚到底 */
+  .el-scrollbar__wrap {
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .el-scrollbar__view {
+    min-height: 100% !important;
+    height: auto !important;
+  }
+}
+
+@media (max-width: 768px) {
+  /* 多表栅格（如会话结构）里表格的 min-content 会把卡片撑到视口外；
+     约束卡片/栅格/表格宽度，横向滚动只留在表体内部。 */
+  .table-mode,
+  .table-mode .structure-grid,
+  .table-mode .grid,
+  .table-mode .panel,
+  .table-mode .el-card,
+  .table-mode .table-fill,
+  .table-mode .app-table-shell,
+  .table-mode .vxe-table,
+  .table-mode .vxe-table--render-wrapper,
+  .table-mode .vxe-table--layout-wrapper,
+  .table-mode .vxe-table--viewport-wrapper,
+  .table-mode .vxe-table--main-wrapper {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .table-mode .structure-grid,
+  .table-mode .grid,
+  .table-mode .panel,
+  .table-mode .el-card,
+  .table-mode .table-fill,
+  .table-mode .app-table-shell,
+  .table-mode .vxe-table,
+  .table-mode .vxe-table--render-wrapper,
+  .table-mode .vxe-table--layout-wrapper,
+  .table-mode .vxe-table--viewport-wrapper,
+  .table-mode .vxe-table--main-wrapper {
+    width: 100% !important;
+  }
+
+  /* 兜底：任何包含表格的卡片都保证有可用高度并内部滚动，
+     避免各页卡片类名不一致导致高度塌陷（dns 页实测卡片高 0） */
+  .el-card:has(.vxe-table) {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  .el-card:has(.vxe-table) .el-card__body {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+
+  .el-card:has(.vxe-table) .vxe-table,
+  .el-card:has(.vxe-table) .vxe-table--render-wrapper {
+    height: min(62vh, 520px) !important;
+  }
+}
+
+@media (max-width: 768px) {
+  /* 时间范围 segmented 撑宽整页（截图可见页面底部横向滚动条，
+     右侧「自定义」被切）——让它在容器内自己横向滚动 */
+  .time-range {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    flex-wrap: wrap;
+  }
+
+  .time-range > *,
+  .query-form .el-form-item,
+  .query-form .el-form-item__content,
+  .filter-bar .el-form-item,
+  .filter-bar .el-form-item__content {
+    min-width: 0 !important;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  /* .table-fill 默认 height:100%，父级无高度时塌成 0（dns 解析记录实测
+     表体高 0）；窄屏直接给视口相关高度，表格才能出内容 */
+  .table-fill,
+  .el-card:has(.vxe-table) .table-fill {
+    height: min(62vh, 520px) !important;
+    max-height: none !important;
+  }
+}
+
+
+
+
+
+/* 窄屏：固定右列（操作）收窄到能放下两个字即可，避免长期压住右边缘 */
+@media (max-width: 768px) {
+  .vxe-table--fixed-right-wrapper .vxe-cell {
+    padding: 0 6px !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+/* ------------------------------------------------------------------
+   移动端：单张大表改为「页面滚动 + 表头吸顶」。
+   旧的移动端兜底规则把表格固定成 min(62vh,520px) 内部滚动，行会被裁掉；
+   这里对 .table-card 内的表格放开高度，滚动交给页面（表头 sticky 生效，
+   表底吸附条随页面吸底）。
+------------------------------------------------------------------ */
+@media (max-width: 768px) {
+  .table-mode .table-card .vxe-table,
+  .table-mode .table-card .vxe-table--render-wrapper,
+  .table-mode .table-card .vxe-table--layout-wrapper,
+  .table-mode .table-card .vxe-table--viewport-wrapper,
+  .table-mode .table-card .vxe-table--main-wrapper {
+    height: auto !important;
+    max-height: none !important;
+  }
+
+  .table-mode .table-card .vxe-table--body-wrapper,
+  .table-mode .table-card .vxe-table--body-inner-wrapper {
+    height: auto !important;
+    max-height: none !important;
+    overflow-x: auto !important;
+  }
+}
+
+/* 固定右列在移动端不得再产生内部横向滚动条；上面的 .table-mode 规则
+   会命中外层 body-wrapper，这里用同等以上特异性兜底。 */
+.vxe-table--render-default .vxe-table--fixed-right-wrapper > .vxe-table--body-wrapper,
+.vxe-table--render-default .vxe-table--fixed-right-wrapper > .vxe-table--body-wrapper > .vxe-table--body-inner-wrapper {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  scrollbar-width: none !important;
+}
+
+.vxe-table--render-default .vxe-table--fixed-right-wrapper > .vxe-table--body-wrapper > .vxe-table--body-inner-wrapper::-webkit-scrollbar {
+  display: none !important;
+}
+
+/* 管理页统一字号：页签 14、卡片标题 13/600、说明 12、表单标签 13、弹窗标题 15。 */
+.admin-page .admin-tabs .el-tabs__item {
+  font-size: 14px;
+}
+
+.admin-page .admin-tabs .el-tabs__item.is-active {
+  font-weight: 600;
+}
+
+.admin-page .panel-title,
+.admin-page .panel-head > span:first-child {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+}
+
+.admin-page .panel-hint {
+  font-size: 11px !important;
+}
+
+.admin-page .el-form-item__label,
+.admin-page .el-form-item__label-wrap {
+  font-size: 13px;
+}
+
+.admin-page .el-dialog__title,
+.mcp-help-dialog .el-dialog__title {
+  color: var(--app-title);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.admin-page .kpi-value.small {
+  font-size: 16px;
+}
+
+.admin-page .el-dialog {
+  max-width: calc(100vw - 24px);
+}
+
+@media (max-width: 900px) {
+  .admin-page .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 全局画像文字入口：新标签打开，外观沿用当前单元格文本。 */
+.profile-link {
+  color: var(--rp-text);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.profile-link:hover {
+  color: var(--rp-pine);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.profile-link.is-empty {
+  cursor: inherit;
+}
+
+.profile-link.is-empty:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+
+/* Element Plus tooltip 默认带淡出过渡；折叠侧边栏快速划过菜单时，上一个 tooltip
+   会在退出动画中与新 tooltip 并存。取消 tooltip 过渡，保证同一时刻只看到一个。 */
+.el-popper.el-tooltip {
+  transition: none !important;
+}
+
+/* 后台正文统一使用前台标题灰，避免页面内大片 #1d2129 近黑文字显得过重；
+   只作用于后台，前台正文 token 保持不变。 */
+.admin-page {
+  --app-text: var(--app-title);
+  --el-text-color-primary: var(--app-title);
+  --el-text-color-regular: var(--app-title);
+  --vxe-ui-font-color: var(--app-title);
+  --vxe-ui-table-header-font-color: var(--app-title);
+  color: var(--app-title);
+}
+
+/* VXE 会在一级表格规则里重新声明字体变量，必须用更高优先级在后台覆盖。 */
+.admin-page .vxe-table,
+.admin-page .vxe-table--render-default {
+  --vxe-ui-font-color: var(--app-title);
+  --vxe-ui-table-header-font-color: var(--app-title);
+}
+
+/* VXE 表头单元格的标题节点会绕过上面的变量继承，显式收回后台文字灰。 */
+.admin-page .vxe-table .vxe-header--column > .vxe-cell,
+.admin-page .vxe-table .vxe-header--column .vxe-cell--title {
+  color: var(--app-title) !important;
+}
+
+/* 表头全局是 700；后台与卡片标题保持同一 600 字重，避免表头比正文更黑更重。 */
+.admin-page .vxe-table .vxe-header--column {
+  color: var(--app-title) !important;
+  font-weight: 600 !important;
+}
+
+/* 画像链接默认跟随后台文字灰，悬停仍保留主色反馈。 */
+.admin-page .profile-link:not(:hover) {
+  color: var(--app-title);
+}
+
+/* 使用帮助弹窗会 teleport 到 body，不在 .admin-page 内，单独接入同一套后台文字色。 */
+.mcp-help-dialog {
+  --app-text: var(--app-title);
+  --el-text-color-primary: var(--app-title);
+  --el-text-color-regular: var(--app-title);
+}
+
+/* 后台卡片与前台图表卡片保持同一套头部/正文规格：
+   min-height 46px、padding 10px 20px；正文 16px 20px；标题 13px/600 使用标题灰。 */
+.admin-page .el-card__header {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 46px !important;
+  padding: 10px 20px !important;
+}
+
+/* 后台卡片头部常把标题和右侧动作包在 .panel-head/.card-head/.toolbar 里；
+   这些 wrapper 是 .el-card__header 的唯一子项，需占满宽度，内部 space-between 才会生效。 */
+.admin-page .el-card__header > .panel-head,
+.admin-page .el-card__header > .card-head,
+.admin-page .el-card__header > .toolbar {
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.admin-page .el-card__body {
+  padding: 16px 20px !important;
+}
+
+.admin-page .el-card__header .panel-title,
+.admin-page .el-card__header .panel-head > span:first-child,
+.admin-page .el-card__header .card-head > span:first-child,
+.admin-page .el-card__header .toolbar > span:first-child,
+.admin-page .el-card__header .auth-title,
+.admin-page .token-policy__title {
+  color: var(--app-title) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em;
+}
+
+.admin-page .el-card__header .panel-hint,
+.admin-page .el-card__header .hint {
+  color: var(--rp-subtle) !important;
+  font-size: 11px !important;
+  font-weight: 400 !important;
+}
+
+/* 后台管理页：AppTable 的镜像 dock 在后台属于冗余滚动条，统一隐藏，
+   只保留 VXE 表格自身的横向滚动条；移动端表格随内容高度贴合卡片，
+   不再被全局 520px 固定高度撑出下半部空白（审计日志保留定高表体）。 */
+.admin-page .app-table-dock {
+  display: none !important;
+}
+
+@media (max-width: 768px) {
+  /* 审计日志的表体仍保留内部滚动，但页面容器不再强行压缩卡片，
+     否则表体/横向滚动条会溢出卡片下边缘。 */
+  .admin-page .audit {
+    height: auto !important;
+    min-height: 0 !important;
+  }
+  .admin-page .audit > .table-card {
+    flex: 0 0 auto !important;
+    height: auto !important;
+  }
+  .admin-page .app-table-shell,
+  .admin-page .table-fill,
+  .admin-page .el-card:has(.vxe-table) .table-fill {
+    height: auto !important;
+  }
+  .admin-page .el-card:has(.vxe-table) .vxe-table,
+  .admin-page .el-card:has(.vxe-table) .vxe-table--render-wrapper {
+    height: auto !important;
+  }
+  .admin-page .el-card.admin-audit-table .vxe-table,
+  .admin-page .el-card.admin-audit-table .vxe-table--render-wrapper {
+    height: min(62vh, 520px) !important;
+  }
+}

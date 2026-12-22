@@ -1,0 +1,650 @@
+/* Doona Shell：210px 分组侧栏 + 52px 顶栏 + 内容基线 */
+body[layout="vertical"] {
+  .sidebar-container {
+    top: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    width: var(--app-sidebar-width, 210px) !important;
+    min-width: 0 !important;
+    height: 100%;
+    background: var(--rp-base) !important;
+    border-right: 1px solid var(--rp-line);
+    transition: width var(--pure-transition-duration);
+  }
+
+  .sidebar-container .sidebar-logo-container {
+    display: block;
+    height: 52px;
+    padding: 0;
+    border-bottom: 1px solid var(--rp-line);
+  }
+
+  .sidebar-container .sidebar-logo-container.collapses .sidebar-logo-link {
+    justify-content: center;
+    padding-left: 0;
+  }
+
+  .sidebar-container .sidebar-logo-container.collapses .sidebar-title,
+  .sidebar-container .sidebar-logo-container.collapses .sidebar-version {
+    display: none;
+  }
+
+  .sidebar-container .el-scrollbar,
+  .sidebar-container.has-logo .el-scrollbar.pc,
+  .sidebar-container.has-logo .el-scrollbar.mobile {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: auto !important;
+  }
+
+  .sidebar-container .el-scrollbar__wrap {
+    height: 100%;
+  }
+
+  .sidebar-container .el-menu {
+    padding: 4px 0;
+    border: 0;
+  }
+
+  .sidebar-container .el-menu-item,
+  .sidebar-container .el-sub-menu__title {
+    width: calc(100% - 16px) !important;
+    min-width: 0 !important;
+    height: 34px !important;
+    padding: 0 10px !important;
+    margin: 1px 8px;
+    overflow: hidden;
+    line-height: 34px !important;
+    color: var(--rp-subtle) !important;
+    background: transparent !important;
+    border-radius: 6px;
+    transition:
+      background 0.15s ease,
+      color 0.15s ease;
+  }
+
+  .sidebar-container .el-menu-item > div,
+  .sidebar-container .el-sub-menu__title > div,
+  .sidebar-container .el-menu-item div,
+  .sidebar-container .el-sub-menu__title div {
+    height: 34px;
+    line-height: 34px;
+  }
+
+  .sidebar-container .sub-menu-icon {
+    width: 16px;
+    height: 16px;
+    margin-right: 9px;
+    font-size: 16px;
+  }
+
+  .sidebar-container .sub-menu-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .sidebar-container .el-menu-item:hover,
+  .sidebar-container .el-sub-menu__title:hover {
+    color: var(--rp-text) !important;
+    background: var(--rp-hl-low) !important;
+  }
+
+  .sidebar-container .el-menu-item.is-active,
+  .sidebar-container .el-menu-item.is-active.submenu-title-noDropdown,
+  .sidebar-container .el-menu-item.is-active.nest-menu {
+    color: var(--rp-pine) !important;
+    background: var(--rp-hl-low) !important;
+    font-weight: 600;
+  }
+
+  .sidebar-container .el-menu-item.is-active::before,
+  .sidebar-container .el-menu-item.is-active.nest-menu::before,
+  .sidebar-container .is-active.submenu-title-noDropdown.outer-most::before {
+    display: none !important;
+  }
+
+  .sidebar-container .el-menu-item.is-active::after {
+    position: absolute;
+    top: 50%;
+    left: -8px;
+    width: 3px;
+    height: 14px;
+    content: "";
+    background: var(--rp-pine);
+    border-radius: 0 3px 3px 0;
+    transform: translateY(-50%);
+  }
+
+  .sidebar-container .el-menu-item.is-active > *,
+  .sidebar-container .el-menu-item.is-active.nest-menu > *,
+  .sidebar-container .is-active > .el-sub-menu__title,
+  .sidebar-container .is-active.submenu-title-noDropdown {
+    color: var(--rp-pine) !important;
+  }
+
+  .sidebar-container .el-menu-item *,
+  .sidebar-container .el-sub-menu__title * {
+    color: inherit !important;
+  }
+
+  .sidebar-container .sidebar-foot {
+    flex: 0 0 auto;
+  }
+
+  .main-container {
+    background: var(--rp-base) !important;
+  }
+
+  .fixed-header {
+    top: 0;
+    right: 0;
+    left: var(--app-sidebar-width, 210px);
+    display: flex;
+    gap: 0;
+    align-items: center;
+    /* 只动画 left，右侧用 right:0 锚定：侧栏开合时右侧图标不参与宽度动画，
+       搜索框随主内容宽度变化保持居中。若同时固定 width 并动画 width，
+       left 已先跳到新值，会造成右缘先缩回再伸出的“跳动”。 */
+    width: auto !important;
+    height: 52px;
+    padding: 0;
+    background: var(--rp-surface) !important;
+    border-bottom: 1px solid var(--rp-line);
+    box-shadow: none !important;
+    transition: left var(--pure-transition-duration);
+  }
+
+  .fixed-header .topbar-logo,
+  .fixed-header .tags-view {
+    display: none !important;
+  }
+
+  .fixed-header .navbar .breadcrumb-container {
+    display: block !important;
+    margin-left: 4px;
+  }
+
+  .fixed-header .navbar {
+    flex: 1 1 auto;
+    width: 100% !important;
+    height: 52px;
+    background: transparent !important;
+    border: 0;
+    box-shadow: none !important;
+  }
+
+  .app-main {
+    padding-top: 52px !important;
+    background: var(--rp-base);
+  }
+
+  /* 折叠态：64px 图标轨 */
+  .app-wrapper.hideSidebar {
+    .sidebar-container {
+      display: flex !important;
+      width: 64px !important;
+      min-width: 64px !important;
+      border-right: 1px solid var(--rp-line);
+      transform: none !important;
+    }
+
+    .main-container {
+      margin-left: 64px !important;
+    }
+
+    .fixed-header {
+      left: 64px;
+      width: auto !important;
+      /* 折叠态覆盖旧样式里的 width 过渡，展开/收起都只平滑移动 left。 */
+      transition: left var(--pure-transition-duration);
+    }
+
+    .el-menu--collapse {
+      width: 64px !important;
+    }
+
+    .el-menu-item,
+    .el-sub-menu__title {
+      padding: 0 !important;
+      margin: 1px 8px;
+    }
+
+    .sub-menu-icon {
+      margin: 0 auto;
+    }
+
+    .sidebar-expand-handle {
+      right: auto;
+      left: 64px;
+      display: flex;
+      width: 12px;
+      height: 44px;
+      color: var(--rp-subtle);
+      background: var(--rp-surface);
+      border: 1px solid var(--rp-line);
+      border-left: 0;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .sidebar-expand-handle:hover {
+      width: 14px;
+      color: var(--rp-pine);
+      background: var(--rp-hl-low);
+    }
+  }
+
+  .sidebar-expand-handle {
+    display: none;
+  }
+}
+
+/* 顶栏工具区 */
+.navbar-right {
+  .fullscreen-icon,
+  .search-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    color: var(--rp-subtle);
+    cursor: pointer;
+    border-radius: 6px;
+    transition:
+      background 0.15s ease,
+      color 0.15s ease;
+
+    &:hover {
+      color: var(--rp-text);
+      background: var(--rp-hl-low);
+    }
+  }
+}
+
+.navbar .el-breadcrumb {
+  font-size: 12px;
+  line-height: 52px !important;
+}
+
+.navbar .el-breadcrumb__inner,
+.navbar .el-breadcrumb__inner a {
+  color: var(--rp-subtle) !important;
+  font-weight: 400 !important;
+}
+
+.navbar .el-breadcrumb__item:last-child .el-breadcrumb__inner {
+  color: var(--rp-text) !important;
+  font-weight: 500 !important;
+}
+
+.navbar .el-breadcrumb__separator {
+  color: var(--rp-muted) !important;
+  margin: 0 6px;
+}
+
+.theme-mode-group {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  height: 28px;
+  padding: 2px;
+  margin: 0 4px;
+  background: var(--rp-overlay);
+  border-radius: 999px;
+}
+
+.theme-mode-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: var(--rp-subtle);
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.theme-mode-button:hover {
+  color: var(--rp-text);
+}
+
+.theme-mode-button.active {
+  color: var(--rp-text);
+  background: var(--rp-surface);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 10%);
+}
+
+.navbar-bg-hover:hover {
+  background: var(--rp-hl-low) !important;
+}
+
+/* 移动端：侧栏浮层，顶栏占满 */
+@media (max-width: 767px) {
+  body[layout="vertical"] {
+    .sidebar-container {
+      top: 0;
+      height: 100%;
+      box-shadow: var(--rp-shadow);
+    }
+
+    .fixed-header {
+      left: 0;
+      width: 100% !important;
+    }
+
+    .app-main {
+      padding-top: 52px !important;
+    }
+  }
+}
+
+
+/* 降低蓝色噪声：表格行内名称/操作默认用正文色，hover 才提示主色 */
+.el-button.is-link,
+.el-button.is-link.el-button--primary {
+  color: var(--rp-subtle);
+}
+
+.el-button.is-link:hover,
+.el-button.is-link.el-button--primary:hover {
+  color: var(--rp-pine);
+}
+
+.el-link.el-link--primary {
+  color: var(--rp-text) !important;
+}
+
+.el-link.el-link--primary:hover {
+  color: var(--rp-pine) !important;
+}
+
+
+/* 页面宽度约束：vxe 的列宽不能把整页撑出视口，横向滚动只能发生在表格内部 */
+body[layout="vertical"] .app-main .main-content,
+body[layout="vertical"] .app-main .grow,
+body[layout="vertical"] .app-main .el-scrollbar__view {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+body[layout="vertical"] .app-main .main-content {
+  overflow-x: hidden;
+}
+
+body[layout="vertical"] .app-main .table-card,
+body[layout="vertical"] .app-main .table-card > .el-card__body,
+body[layout="vertical"] .app-main .table-fill,
+body[layout="vertical"] .app-main .vxe-table {
+  max-width: 100%;
+  min-width: 0;
+}
+
+body[layout="vertical"] .app-main .table-card {
+  overflow: hidden;
+}
+
+/* 弹窗、抽屉、后台管理：与页面卡片的边框/间距统一 */
+.el-dialog {
+  overflow: hidden;
+  background: var(--rp-surface);
+  border: 1px solid var(--rp-line);
+  border-radius: var(--rp-radius-card);
+  box-shadow: var(--rp-shadow);
+}
+
+.el-dialog__header {
+  padding: 14px 18px;
+  margin: 0;
+  border-bottom: 1px solid var(--rp-line);
+}
+
+.el-dialog__title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--rp-text);
+}
+
+.el-dialog__body {
+  padding: 16px 18px;
+  color: var(--rp-text);
+}
+
+.el-dialog__footer {
+  padding: 12px 18px;
+  border-top: 1px solid var(--rp-line);
+}
+
+.el-drawer {
+  background: var(--rp-surface);
+}
+
+.el-drawer__header {
+  padding: 14px 18px;
+  margin-bottom: 0;
+  border-bottom: 1px solid var(--rp-line);
+}
+
+.el-drawer__body {
+  padding: 16px 18px;
+}
+
+.el-overlay {
+  background-color: rgb(0 0 0 / 45%);
+}
+
+.el-message-box {
+  background: var(--rp-surface);
+  border: 1px solid var(--rp-line);
+  border-radius: var(--rp-radius-card);
+}
+
+.admin-page .el-tabs__header {
+  margin-bottom: 12px;
+}
+
+.admin-page .el-tabs__nav-wrap::after {
+  height: 1px;
+  background: var(--rp-line);
+}
+
+.admin-page .el-tabs__item {
+  height: 34px;
+  font-size: 12px;
+  color: var(--rp-subtle);
+}
+
+.admin-page .el-tabs__item.is-active {
+  color: var(--app-title);
+  font-weight: 600;
+}
+
+/* 旧页面遗留的 filter-bar 也收敛到 Token，避免暗色白块 */
+.filter-bar {
+  background: var(--rp-surface) !important;
+  border: 1px solid var(--rp-line) !important;
+  border-radius: var(--rp-radius-card) !important;
+  box-shadow: none !important;
+}
+
+/* 策略事件详情字段多，给足高度并让 body 独立滚动 */
+.traffic-detail-dialog {
+  height: 72vh;
+}
+
+.traffic-detail-dialog .el-dialog__body {
+  max-height: calc(72vh - 74px);
+  overflow: auto;
+}
+
+/* 管理员头像统一为内置图标，不再使用位图 */
+.el-dropdown-link .navbar-avatar {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: var(--rp-subtle);
+  background: var(--rp-hl-low);
+  border: 1px solid var(--rp-line);
+  border-radius: 50%;
+}
+
+.el-dropdown-link .navbar-avatar svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* VXE 默认在单元格上叠加一条 background-image 渐变线，和 border-bottom
+   叠加会形成双横线；统一只保留 border-bottom。 */
+.vxe-table .vxe-body--column,
+.vxe-table .vxe-body--column .vxe-cell,
+.vxe-table .vxe-header--column,
+.vxe-table .vxe-header--column .vxe-cell {
+  background-image: none !important;
+}
+
+/* 桌面折叠态：图标轨内左右居中，避免向右偏移/右侧裁切 */
+@media (min-width: 768px) {
+  body[layout="vertical"] .app-wrapper.hideSidebar {
+    .nav-group {
+      padding-right: 0;
+      padding-left: 0;
+    }
+
+    .nav-group__items {
+      width: 100%;
+    }
+
+    .nav-group__items .el-menu-item,
+    .nav-group__items .el-sub-menu__title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100% !important;
+      padding: 0 !important;
+      margin: 1px 0 !important;
+    }
+
+    .nav-group__items .el-menu-tooltip__trigger {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100% !important;
+    }
+
+    .nav-group__items .sub-menu-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100% !important;
+      margin: 0 !important;
+    }
+  }
+}
+
+/* 移动端：侧栏默认完全隐藏，展开后作为左缘浮层，不挤压页面内容 */
+@media (max-width: 767px) {
+  body[layout="vertical"] .app-wrapper.mobile {
+    .sidebar-container {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 2002;
+      display: flex !important;
+      flex-direction: column;
+      /* 移动端同样可拖拽调宽：取记忆宽度，但不超过 92vw */
+      width: min(var(--app-sidebar-width, 210px), 92vw) !important;
+      min-width: 0 !important;
+      height: 100% !important;
+      border-right: 1px solid var(--rp-line);
+      box-shadow: 0 12px 40px rgb(0 0 0 / 20%);
+      transform: translate3d(-104%, 0, 0) !important;
+      backface-visibility: hidden;
+      will-change: transform;
+      transition: transform 0.24s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+
+    &.openSidebar .sidebar-container {
+      transform: translate3d(0, 0, 0) !important;
+    }
+
+    /* 关闭态只移出视口，不切 visibility：菜单已在独立合成层上，
+       展开时只做 transform 动画，避免重新绘制整棵导航树造成卡顿。
+       用 inert 阻止关闭态被键盘/读屏访问。 */
+    &.hideSidebar .sidebar-container {
+      pointer-events: none;
+    }
+
+    .app-mask {
+      position: fixed;
+      inset: 0;
+      z-index: 2001;
+      touch-action: none;
+      overscroll-behavior: contain;
+    }
+
+    .main-container {
+      width: 100% !important;
+      margin-left: 0 !important;
+    }
+
+    .fixed-header {
+      left: 0 !important;
+      width: 100% !important;
+    }
+
+    .app-main {
+      padding-top: 52px !important;
+    }
+
+    .hamburger-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      margin-right: 6px;
+      background: var(--rp-overlay);
+      border-radius: 8px;
+    }
+  }
+}
+
+/* 全局搜索：与页面卡片同源的白底、细边、圆角，输入区做成一条完整搜索栏 */
+.app-search-dialog.el-dialog {
+  max-width: calc(100vw - 24px);
+  padding: 0;
+  overflow: hidden;
+  background: var(--rp-surface);
+  border: 1px solid var(--rp-line);
+  border-radius: 12px;
+  box-shadow: 0 24px 80px rgb(0 0 0 / 18%);
+}
+
+.app-search-dialog .el-dialog__header {
+  display: none;
+}
+
+.app-search-dialog .el-dialog__body {
+  padding: 0;
+}
+
+.app-search-dialog .el-dialog__footer {
+  padding: 0;
+  margin: 0;
+  background: var(--rp-overlay);
+  border-top: 1px solid var(--rp-line);
+}
+
+.app-search-dialog .el-scrollbar__view {
+  padding: 0;
+}

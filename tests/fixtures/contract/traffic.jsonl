@@ -1,0 +1,1 @@
+{"v":1,"t":"traffic","seq":1,"ts":1796682553,"sender":"a1d23ca8e06b","boot":1796682553000,"time":"2026.12.08/06:29:13","type":"pktdrop","dev":"192.168.1.100","dst":"1.2.3.4","sport":50001,"dport":443,"proto":6,"appname":"https","appcname":"HTTPS","policy_id":3,"desc":"3/flowct:...","mode":"dryrun"}

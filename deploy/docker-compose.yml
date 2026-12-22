@@ -1,0 +1,164 @@
+# ============================================================================
+# applog 生产/内网单栈部署：PostgreSQL 18 + TimescaleDB 2.29.3 + applog + MCP
+# ----------------------------------------------------------------------------
+# 本项目全面使用 TimescaleDB，不再提供原生 PostgreSQL 分区栈；原 native compose 已删除。
+#
+# 使用方式（在 deploy 目录执行，Compose 会自动读取同目录 .env）：
+#   ./init-env.sh
+#   docker compose up -d --build --wait
+#   docker compose ps
+# init-env.sh 会生成 .env 并替换所有 change-me-* 占位值；详细说明见 deploy/README.md。
+# 从仓库根目录执行时请显式指定：
+#   docker compose --env-file deploy/.env -f deploy/docker-compose.yml up -d --build
+#
+# 入口与网络：
+#   * 只发布 applog 8080（含 /mcp 反向代理）与 MCP 8081；
+#   * postgres 仅绑定 127.0.0.1:${APPLOG_TS_PORT}，供本机迁移/测试；
+#   * 不包含 nginx，不内置 TLS；需要 HTTPS 时由外部反向代理提供；
+#   * applog /healthz 同时探测 MCP，/healthz/mcp 单独探测 MCP 后端。
+#
+# 数据与升级：
+#   * timescaledb_pgdata 保存数据库，export_data 保存后台导出文件；down 不删卷。
+#   * 升级前请备份 volume，并按 TimescaleDB 官方说明升级镜像；不要直接复用旧原生分区库。
+# ============================================================================
+name: applog-timescaledb
+
+services:
+  # -------------------------------------------------------------------------
+  # PostgreSQL + TimescaleDB：事实表使用 hypertable（1 天 chunk），
+  # 保留期由 applog 通过 drop_chunks/列存策略管理；不要换回普通 postgres 镜像。
+  # -------------------------------------------------------------------------
+  postgres:
+    build:
+      context: ..
+      dockerfile: deploy/timescaledb/Dockerfile
+      args:
+        # 镜像 tag 可在此覆盖；Dockerfile 会校验 timescaledb 扩展是否存在。
+        TIMESCALEDB_IMAGE: ${TIMESCALEDB_IMAGE:-timescale/timescaledb:2.29.3-pg18}
+    image: applog-timescaledb:pg18-ts2.29
+    restart: unless-stopped
+    environment:
+      # 数据库用户名/密码/库名；密码只在容器运行时通过环境变量传入。
+      POSTGRES_USER: ${POSTGRES_USER:-applog}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?请在 deploy/.env 设置 POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-applog}
+    command:
+      # shared_preload_libraries 必须包含 timescaledb，否则无法创建 hypertable。
+      - postgres
+      - -c
+      - shared_preload_libraries=timescaledb
+    ports:
+      # 仅回环暴露，供宿主机 POC/迁移/集成测试使用；容器间始终走 postgres:5432。
+      # 不需要宿主机直连数据库时，可删除这一项或注释掉。
+      - "127.0.0.1:${APPLOG_TS_PORT:-55433}:5432"
+    volumes:
+      # 数据库数据持久化卷；项目使用独立 project name，避免与旧部署混淆。
+      - timescaledb_pgdata:/var/lib/postgresql
+    healthcheck:
+      # 通过 pg_isready 判断数据库进程可用；应用启动前会等待此健康检查。
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # -------------------------------------------------------------------------
+  # applog 主进程：ingest、管理 API、静态前端、/mcp 反向代理与健康探测。
+  # -------------------------------------------------------------------------
+  applog:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    environment:
+      # 经 libpq 环境变量传用户名/密码，避免密码含 URL 保留字符导致 DSN 解析失败。
+      APPLOG_DSN: postgres://postgres:5432/${POSTGRES_DB:-applog}?sslmode=disable
+      PGUSER: ${POSTGRES_USER:-applog}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      # 管理端与全局入库 token；后台「接入与数据源」会展示全局 token 当前值。
+      APPLOG_INGEST_TOKEN: ${APPLOG_INGEST_TOKEN:?请在 deploy/.env 设置 APPLOG_INGEST_TOKEN}
+      APPLOG_ADMIN_USER: ${APPLOG_ADMIN_USER:-admin}
+      APPLOG_ADMIN_PASSWORD: ${APPLOG_ADMIN_PASSWORD:?请在 deploy/.env 设置 APPLOG_ADMIN_PASSWORD}
+      APPLOG_JWT_SECRET: ${APPLOG_JWT_SECRET:?请在 deploy/.env 设置 APPLOG_JWT_SECRET}
+      # ingest 请求体上限（MB），默认 64；大包回放时可调大。
+      APPLOG_MAX_BODY_MB: ${APPLOG_MAX_BODY_MB:-64}
+      # 保留期与快照原表过滤；详细含义见 deploy/.env.example。
+      APPLOG_RETENTION_FLOW_DAYS: ${APPLOG_RETENTION_FLOW_DAYS:-30}
+      APPLOG_RETENTION_SNAPSHOT_DAYS: ${APPLOG_RETENTION_SNAPSHOT_DAYS:-365}
+      APPLOG_SNAPSHOT_KINDS: ${APPLOG_SNAPSHOT_KINDS:-ip}
+      # 列存压缩阈值的环境默认值（0=关闭）；后台可改为关闭/遵循环境/自定义。
+      APPLOG_TIMESCALE_COLUMNSTORE_AFTER_DAYS: ${APPLOG_TIMESCALE_COLUMNSTORE_AFTER_DAYS:-7}
+      # MCP 运行期默认值与环境 token 状态展示；后台保存后优先于这些默认值。
+      APPLOG_MCP_TOKEN: ${APPLOG_MCP_TOKEN:?请在 deploy/.env 设置 APPLOG_MCP_TOKEN}
+      APPLOG_MCP_ALLOWED_ORIGINS: ${APPLOG_MCP_ALLOWED_ORIGINS:-}
+      APPLOG_MCP_RATE_LIMIT_PER_MIN: ${APPLOG_MCP_RATE_LIMIT_PER_MIN:-60}
+      APPLOG_MCP_QUERY_TIMEOUT: ${APPLOG_MCP_QUERY_TIMEOUT:-10s}
+      APPLOG_MCP_MAX_SPAN_DAYS: ${APPLOG_MCP_MAX_SPAN_DAYS:-7}
+      APPLOG_MCP_MAX_RESPONSE_BYTES: ${APPLOG_MCP_MAX_RESPONSE_BYTES:-65536}
+      APPLOG_MCP_MAX_CONCURRENCY: ${APPLOG_MCP_MAX_CONCURRENCY:-2}
+      # applog 主进程反向代理目标；容器内通过 Compose 服务名访问 MCP。
+      APPLOG_MCP_BACKEND: ${APPLOG_MCP_BACKEND:-http://mcp:8081}
+      # 采集端视角下 applog 服务的 IP:端口，逗号分隔；开启排除开关后
+      # 所有访问这些端点的会话都不进入查询与统计。
+      APPLOG_SERVICE_ENDPOINTS: ${APPLOG_SERVICE_ENDPOINTS:-}
+    depends_on:
+      # 数据库 ready 后再启动应用；applog 自身不负责建库/建扩展。
+      postgres:
+        condition: service_healthy
+    volumes:
+      # 后台导出文件落在 /app/data/exports；独立卷避免重建容器丢失导出。
+      - export_data:/app/data/exports
+    ports:
+      # 唯一应用入口：ingest、管理 API、静态前端和 /mcp 反向代理都在此端口。
+      - "${APPLOG_HTTP_PORT:-8080}:8080"
+    healthcheck:
+      # /healthz 返回 applog 自身数据库状态并提供 mcp.ok；MCP 探测超时 2s，总超时给 5s。
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # -------------------------------------------------------------------------
+  # 只读 MCP 服务：独立连接池、独立 token/限流，不执行迁移/维护/管理员引导。
+  # applog 的 /mcp 反向代理到这里；同时直接发布 8081 供 MCP 客户端直连。
+  # -------------------------------------------------------------------------
+  mcp:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    entrypoint: ["/usr/local/bin/applog-mcp"]
+    command: []
+    environment:
+      # 独立 DSN（默认同库）与只读连接池配置；运行时读取同一套 TimescaleDB schema。
+      APPLOG_MCP_DSN: postgres://postgres:5432/${POSTGRES_DB:-applog}?sslmode=disable
+      PGUSER: ${POSTGRES_USER:-applog}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      APPLOG_MCP_TOKEN: ${APPLOG_MCP_TOKEN:?请在 deploy/.env 设置 APPLOG_MCP_TOKEN}
+      APPLOG_MCP_LISTEN: ${APPLOG_MCP_LISTEN:-:8081}
+      APPLOG_MCP_MAX_CONNS: ${APPLOG_MCP_MAX_CONNS:-2}
+      # 与 applog 主进程使用同一份服务端点配置，只读查询按同一口径排除。
+      APPLOG_SERVICE_ENDPOINTS: ${APPLOG_SERVICE_ENDPOINTS:-}
+      # 与 applog 主进程一致的工具默认值与安全边界；后台保存后以数据库设置为准。
+      APPLOG_MCP_ALLOWED_ORIGINS: ${APPLOG_MCP_ALLOWED_ORIGINS:-}
+      APPLOG_MCP_RATE_LIMIT_PER_MIN: ${APPLOG_MCP_RATE_LIMIT_PER_MIN:-60}
+      APPLOG_MCP_QUERY_TIMEOUT: ${APPLOG_MCP_QUERY_TIMEOUT:-10s}
+      APPLOG_MCP_MAX_SPAN_DAYS: ${APPLOG_MCP_MAX_SPAN_DAYS:-7}
+      APPLOG_MCP_MAX_RESPONSE_BYTES: ${APPLOG_MCP_MAX_RESPONSE_BYTES:-65536}
+      APPLOG_MCP_MAX_CONCURRENCY: ${APPLOG_MCP_MAX_CONCURRENCY:-2}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      # MCP 直连入口；与经 applog /mcp 的访问共用鉴权/Origin/限流/审计逻辑。
+      - "${APPLOG_MCP_PORT:-8081}:8081"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8081/healthz"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  # TimescaleDB 数据目录（PostgreSQL 18 的 /var/lib/postgresql）；不要与旧 native pgdata 混用。
+  timescaledb_pgdata:
+  # applog 后台导出文件目录；down 不删除，upgrade/重建容器后仍保留。
+  export_data:

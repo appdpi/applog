@@ -1,0 +1,21 @@
+.dev/
+bin/
+*.test
+*.out
+web/node_modules/
+web/dist/
+web/.vite/
+
+data/
+
+# 本机 docker compose 环境变量与密钥，不提交；仅 deploy/.env.example 模板入库
+.env
+.env.*
+!deploy/.env.example
+
+# 本地维护资料，不随公开发布（仅保留在工作区）
+/private/
+
+# 变更日志仅本地维护，不随公开仓库发布
+CHANGELOG
+CHANGELOG.md
